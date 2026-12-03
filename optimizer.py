@@ -22,7 +22,7 @@ from functional_library import FunctionalLibrary
 @dataclass(frozen = False)
 class Optimizer_casadi(Base):
 
-    library : FunctionalLibrary = field(default = FunctionalLibrary())
+    library : FunctionalLibrary = field(default_factory = FunctionalLibrary)
     input_features : list[str] = field(default_factory=list)
     alpha : float = 0.0
     threshold : float = 0.01
