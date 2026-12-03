@@ -23,3 +23,10 @@ log/
 
 # macOS
 .DS_Store
+
+# DS397 reproducibility files
+!requirements_ds397.txt
+!python_version.txt
+
+# Preserve selected experimental results
+!results/**/*.txt

@@ -1,3 +1,11 @@
+> **DS397 Replication Project**
+>
+> For our Python 3.11 setup instructions, macOS compatibility
+> modifications, experiment commands and preserved results,
+> please see [README_DS397.md](README_DS397.md).
+
+---
+
 # Derivative-Free Domain-Informed Data-Driven Discovery of Sparse Kinetic Models
 
 This project is based on our paper (https://pubs.acs.org/doi/10.1021/acs.iecr.4c02981)
