@@ -7,9 +7,12 @@ import itertools as it
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import nullcontext
 import argparse
+import csv
+from time import perf_counter
 
 import numpy as np
 import matplotlib.pyplot as plt
+import scienceplots
 import sympy as smp
 
 from generate_data import DynamicModel
@@ -107,7 +110,22 @@ def run_gridsearch(system : str, n_expt : int, delta_t : float, noise_level : fl
                         "seed" : seed, "derivative_free" : False if status == "sindy" else True}, 
                         _dir = _path)
 
+        # DS397: measure model discovery runtime
+        start_time = perf_counter()
         opt.gridsearch(max_workers = max_workers)
+        elapsed_time = perf_counter() - start_time
+
+        print(f"{status}: {elapsed_time:.3f} seconds")
+
+        with open(os.path.join(_path, "runtime.csv"), "w") as f:
+            writer = csv.writer(f)
+            writer.writerow(["system", "method", "noise",
+                             "n_expt", "dt", "seed",
+                             "runtime_seconds", "valid_models"])
+            writer.writerow([system, status, noise_level,
+                             n_expt, delta_t, seed,
+                             elapsed_time, len(opt.df_result)])
+
         opt.plot(filename = 'Gridsearch.html', path = _path, title = f"{status} and {noise_level} noise")
         df_result = opt.df_result
 
@@ -203,7 +221,7 @@ def plot_adict(x : list, adict : dict, x_label : str, path : Optional[str] = Non
     kind = adict.pop("kind", False)
     assert kind, "kind is not provided while plotting"
     
-    with plt.style.context(["science", "notebook", "vibrant"]):
+    with plt.style.context(["science", "notebook", "vibrant", "no-latex"]):
 
         for keys in [["complexity", "MSE"], ["AIC", "MSE_Prediction"]] :
             
