@@ -9,3 +9,17 @@ rough.py
 *.png
 slurm*
 output*
+# DS397 local environment
+.venv/
+.venv311/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Generated experiment outputs
+log/
+
+# macOS
+.DS_Store
