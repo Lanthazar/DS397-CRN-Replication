@@ -2,6 +2,7 @@ from typing import List, Optional
 
 import numpy as np
 import matplotlib.pyplot as plt
+import scienceplots
 import sympy as smp
 
 
@@ -51,7 +52,7 @@ def coefficients_plot(original_coefficients_list : List[dict], discovered_coeffi
 
     max_x = max(map(len, labels))
     rows = len(original_coefficients_list)
-    with plt.style.context(["science", "notebook", "light"]):
+    with plt.style.context(["science", "notebook", "light", "no-latex"]):
         fig, ax =  plt.subplots(rows, 1, figsize = (15, rows * 4))
         # fig.subplots_adjust(hspace = 0.5, wspace = 0.5)
         ax = np.ravel(ax)
