@@ -5,6 +5,7 @@ from collections import defaultdict
 from typing import Optional, List
 import itertools as it
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 import argparse
 
 import numpy as np
@@ -299,8 +300,8 @@ if __name__ == "__main__":
             return afunc(system = pargs.system, n_expt = pargs.nexpt, delta_t = pargs.dt, noise_level = _noise, parameters = sindy_params,  
                             max_workers = max_workers, seed = pargs.seed, kind = problem, path = _path)
 
-        with ProcessPoolExecutor(max_workers = max_workers) as executor:   
-            result = executor.map(afunc_partial, noise_level, path_noise)
+        with (nullcontext() if max_workers == 1 else ProcessPoolExecutor(max_workers = max_workers)) as executor:   
+            result = (map if executor is None else executor.map)(afunc_partial, noise_level, path_noise)
 
             for alist in result:
                 for key, value in zip(["MSE_Prediction", "AIC", "complexity", "MSE", "coefficients", "coefficients_pre_stoichiometry", "actual_coefficients"], alist):
@@ -329,8 +330,8 @@ if __name__ == "__main__":
             return afunc(system = pargs.system, n_expt = _expt, delta_t = pargs.dt, noise_level = 0, parameters = sindy_params, max_workers = max_workers, seed = pargs.seed, 
                                 kind = problem, path = _path)
 
-        with ProcessPoolExecutor(max_workers = max_workers) as executor:   
-            result = executor.map(afunc_partial, experiments, path_experiments)
+        with (nullcontext() if max_workers == 1 else ProcessPoolExecutor(max_workers = max_workers)) as executor:   
+            result = (map if executor is None else executor.map)(afunc_partial, experiments, path_experiments)
 
             for alist in result:
                 for key, value in zip(["MSE_Prediction", "AIC", "complexity", "MSE", "coefficients", "coefficients_pre_stoichiometry", "actual_coefficients"], alist):
@@ -359,8 +360,8 @@ if __name__ == "__main__":
             return afunc(system = pargs.system, n_expt = pargs.nexpt, delta_t = _samp, noise_level = 0, parameters = sindy_params, max_workers = max_workers, 
                         seed = pargs.seed, kind = problem, path = _path)
 
-        with ProcessPoolExecutor(max_workers = max_workers) as executor:   
-            result = executor.map(afunc_partial, sampling, path_sampling)
+        with (nullcontext() if max_workers == 1 else ProcessPoolExecutor(max_workers = max_workers)) as executor:   
+            result = (map if executor is None else executor.map)(afunc_partial, sampling, path_sampling)
 
             for alist in result:
                 for key, value in zip(["MSE_Prediction", "AIC", "complexity", "MSE", "coefficients", "coefficients_pre_stoichiometry", "actual_coefficients"], alist):
