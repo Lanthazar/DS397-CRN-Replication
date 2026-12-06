@@ -1,0 +1,21 @@
+Hyperparameter Optimization Results
+   optimizer__threshold  optimizer__alpha  feature_library__include_bias  \
+0                  0.01               0.0                          False   
+
+   feature_library__degree  complexity  MSE_Prediction  MSE_train_pred  \
+0                        1          12        0.742665        0.996985   
+
+   r2_test_pred  r2_train_pred  MSE_Integration  MSE_train_sim  r2_test_sim  \
+0      0.979691       0.952459         0.012921       0.012544     0.998867   
+
+   r2_train_sim       AIC  iterations  \
+0      0.996927  3.302145           1   
+
+                                                                                                                                                                                                                                                                                                 coefficients  \
+0  [{x2: 1.279140543864662, x3: 0.6975604691038519, x0: -7.501898576995536}, {x3: 0.5312118181991393, x2: 2.4986590631943644, x0: 3.4440492157355354}, {x0: 1.4873078123041374, x2: -5.794453065695844, x3: -0.03307305331323722}, {x2: 3.2659829902339998, x0: 4.2925661568236309, x3: -0.9300933248901843}]   
+
+                                                                                                                                                                                                    coefficients_pre_stoichiometry  \
+0  [{x2: 1.279140543864662, x3: 0.6975604691038519, x0: -7.501898576995536}, {x3: 0.5312118181991393, x2: 2.4986590631943644, x0: 3.4440492157355354}, {x0: 1.4873078123041374, x2: -5.794453065695844, x3: -0.03307305331323722}]   
+
+                                                                   Directory  
+0  log/kosir_noise/kosir/LS/noise/0.5/massbalance/2026-12-06 04:11:11.362474  
