@@ -1,0 +1,21 @@
+Hyperparameter Optimization Results
+   optimizer__threshold  optimizer__alpha  feature_library__include_bias  \
+0                  0.01               0.0                          False   
+
+   feature_library__degree  complexity  MSE_Prediction  MSE_train_pred  \
+0                        2           7    8.390508e-07    4.464412e-07   
+
+   r2_test_pred  r2_train_pred  MSE_Integration  MSE_train_sim  r2_test_sim  \
+0      0.999999       0.999999     1.568544e-07   1.216117e-07          1.0   
+
+   r2_train_sim        AIC  iterations  \
+0           1.0 -24.335896           3   
+
+                                                                                                                                                                                       coefficients  \
+0  [{x2: 0.20010877698576132, x0*x1: -0.10005355876472628}, {x2: 0.5001294638836176, x0*x1: -0.10006205487198493}, {x2: -0.5001294638855404, x0*x1: 0.10006205487237659}, {x2: 0.2999850453010133}]   
+
+                                                                                                                                                                     coefficients_pre_stoichiometry  \
+0  [{x2: 0.20010877698576132, x0*x1: -0.10005355876472628}, {x2: 0.5001294638836176, x0*x1: -0.10006205487198493}, {x2: -0.5001294638855404, x0*x1: 0.10006205487237659}, {x2: 0.2999850453010133}]   
+
+                                                                      Directory  
+0  log/menten_sampling/menten/LS/sampling/0.05/sindy/2026-12-06 04:18:07.253148  

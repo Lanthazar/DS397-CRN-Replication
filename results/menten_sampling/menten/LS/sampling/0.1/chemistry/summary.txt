@@ -1,0 +1,21 @@
+Hyperparameter Optimization Results
+   optimizer__threshold  optimizer__alpha  feature_library__include_bias  \
+0                  0.01               0.0                          False   
+
+   feature_library__degree  complexity  MSE_Prediction  MSE_train_pred  \
+0                        2           7    1.018130e-10    7.343346e-11   
+
+   r2_test_pred  r2_train_pred  MSE_Integration  MSE_train_sim  r2_test_sim  \
+0           1.0            1.0     1.877927e-11   1.405802e-11          1.0   
+
+   r2_train_sim        AIC  iterations  \
+0           1.0 -42.396535           1   
+
+                                                                                                                                                                                          coefficients  \
+0  [{x2: 0.19999944591837573, x0*x1: -0.09999955087752158}, {x2: 0.49999958834138988, x0*x1: -0.09999955087752158}, {x2: -0.49999958834138988, x0*x1: 0.09999955087752158}, {x2: 0.30000014242301415}]   
+
+                                                        coefficients_pre_stoichiometry  \
+0  [{x2: -0.19999944591837573, x0*x1: 0.09999955087752158}, {x2: 0.30000014242301415}]   
+
+                                                                         Directory  
+0  log/menten_sampling/menten/LS/sampling/0.1/chemistry/2026-12-06 04:18:11.791686  
